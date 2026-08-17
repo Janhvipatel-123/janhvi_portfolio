@@ -6,7 +6,6 @@ const Navbar = () => {
 
   const links = [
     { name: 'About', href: '#about-section' },
-    { name: 'Experience', href: '#experience-section' },
     { name: 'Services', href: '#services-section' },
     { name: 'Projects', href: '#projects-section' },
     { name: 'Contact', href: '#contact-section' },
@@ -44,7 +43,7 @@ const Navbar = () => {
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
           {/* Logo */}
           <a href="#" className="text-xl font-black tracking-tighter uppercase text-[#1a1a1a] z-[101]">
-            Julial<span className="text-[#f03e3e]">.</span>
+            Janhvi<span className="text-[#f03e3e]">.</span>
           </a>
 
           {/* Desktop Links */}

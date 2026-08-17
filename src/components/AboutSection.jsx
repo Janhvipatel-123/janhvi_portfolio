@@ -49,7 +49,7 @@ const AboutSection = () => {
       <div className="absolute top-0 right-0 w-[55vw] md:w-[36vw] max-w-[500px] h-[40vh] md:h-[70vh] overflow-hidden z-0">
         <img
           src={aboutImg}
-          alt="Julial Portrait"
+          alt="Janhvi Patel Portrait"
           className="w-full h-full object-cover object-top"
           style={{ filter: 'contrast(1.08) grayscale(0.1)' }}
         />
@@ -95,29 +95,21 @@ const AboutSection = () => {
               nice to meet you!
             </h2>
             <p className="about-paragraph text-[10px] md:text-xs lg:text-sm font-bold leading-relaxed tracking-tight max-w-lg text-justify">
-              {"I'm Julial. I design, I code, and I build — basically, I do everything that feels creative. Tech has always been a part of me; I've been fascinated by it since I was a child. This space is where I share it all — from coding tips and creative ideas to my process, experiments, and even the occasional random, slightly chaotic thought. It's a little messy, very honest, and always driven by a love for creating. Glad you're here — thank you for the support!".split(' ').map((word, index) => (
+              {"I'm Janhvi. I design, I code, and I build — basically, I do everything that feels creative. Tech has always been a part of me; I've been fascinated by it since I was a child. This space is where I share it all — from coding tips and creative ideas to my process, experiments, and even the occasional random, slightly chaotic thought. It's a little messy, very honest, and always driven by a love for creating. Glad you're here — thank you for the support!".split(' ').map((word, index) => (
                 <span key={index} className="about-word text-black/20">
                   {word}{' '}
                 </span>
               ))}
             </p>
 
-            {/* Stats row */}
-            <div className="hidden md:flex gap-8 mt-6">
-              {[['4+', 'Years Exp.'], ['20+', 'Projects'], ['15+', 'Clients']].map(([num, label]) => (
-                <div key={label}>
-                  <p className="text-2xl font-black text-[#f03e3e] leading-none">{num}</p>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-black/40 mt-1">{label}</p>
-                </div>
-              ))}
-            </div>
+
           </div>
         </div>
       </div>
 
       {/* Signature */}
       <div className="absolute bottom-6 md:bottom-10 right-6 md:right-12 text-xl md:text-3xl font-black tracking-tighter shrink-0 z-20 bg-white px-2">
-        ~ Julial
+        ~ Janhvi
       </div>
 
       {/* Bottom Right Decoration */}

@@ -75,7 +75,7 @@ const Preloader = ({ onComplete }) => {
               className="text-4xl md:text-7xl font-black uppercase tracking-tighter" 
               style={{ WebkitTextStroke: '2px rgba(0,0,0,0.1)', color: 'transparent' }}
             >
-              Julial
+              Janhvi
             </h1>
 
             {/* Water filled text */}
@@ -86,7 +86,7 @@ const Preloader = ({ onComplete }) => {
                 transition: 'clip-path 0.2s ease-out'
               }}
             >
-              Julial
+              Janhvi
             </h1>
           </div>
           <div className="w-3 h-3 md:w-5 md:h-5 bg-[#f03e3e] rounded-full self-end mb-2 md:mb-3 ml-2" />

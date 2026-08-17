@@ -1,9 +1,9 @@
 import React from 'react';
 
-const navLinks = ['Projects', 'Experience', 'Services', 'Contact'];
+const navLinks = ['Projects', 'Services', 'Contact'];
 
 const socialLinks = [
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/janhvi-patel-5040423b7/' },
   { name: 'Figma', url: 'https://www.figma.com/' },
   { name: 'GitHub', url: 'https://github.com/' }
 ];
@@ -15,7 +15,7 @@ const Footer = () => {
       {/* Big Name watermark */}
       <div className="absolute bottom-0 left-0 w-full pointer-events-none select-none overflow-hidden">
         <p className="text-[25vw] md:text-[22vw] font-black uppercase tracking-tighter leading-none text-black/[0.04] whitespace-nowrap translate-y-[20%] md:translate-y-[20%]">
-          Julial
+          Janhvi
         </p>
       </div>
 
@@ -28,17 +28,17 @@ const Footer = () => {
           <div>
             <p className="text-xs font-bold tracking-[0.3em] uppercase text-[#f03e3e] mb-3">Portfolio</p>
             <h2 className="text-4xl md:text-6xl font-black tracking-tight leading-none text-[#1a1a1a] mb-4">
-              Julial
+              Janhvi
             </h2>
             <p className="text-black/40 text-sm md:text-base font-medium max-w-xs leading-relaxed">
-              UI/UX Designer crafting beautiful, functional digital experiences.
+              Full Stack Engineer & AI Engineer crafting beautiful, functional digital experiences.
             </p>
           </div>
 
           {/* CTA */}
           <div className="flex flex-col gap-4">
             <a
-              href="mailto:Julial.design@gmail.com"
+              href="mailto:janhvipatel1010@gmail.com"
               className="group inline-flex items-center gap-3 px-8 py-4 bg-[#f03e3e] text-white font-black uppercase tracking-widest text-sm rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(240,62,62,0.35)] active:scale-95 w-fit"
             >
               Start a Project
@@ -71,7 +71,7 @@ const Footer = () => {
         {/* Bottom row */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <p className="text-black/20 text-xs font-medium">
-            © 2026 Julial. All rights reserved.
+            © 2026 Janhvi Patel. All rights reserved.
           </p>
           <div className="flex gap-6">
             {socialLinks.map(s => (

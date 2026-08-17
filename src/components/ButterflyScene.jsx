@@ -1,10 +1,10 @@
 import React, { useRef, useEffect } from 'react';
+import { useGLTF, useAnimations } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
-import { useGLTF, useAnimations, Float } from '@react-three/drei';
+import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Import the GLB model so Vite includes it in the build pipeline
 import butterflyUrl from '../assets/3d butterfly/ulysses_butterfly.glb';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -14,125 +14,151 @@ const ButterflyScene = () => {
   const { scene, animations } = useGLTF(butterflyUrl);
   const { actions } = useAnimations(animations, group);
 
-  // Play embedded animations if available
+  // Target coordinates for smooth frame damping
+  const targetPos = useRef({ x: 0, y: 0.95, z: 0 });
+  const targetRot = useRef({ x: 0, y: 0, z: 0 });
+  const targetScale = useRef({ val: 1 });
+
+  // Play embedded wing flap animation
   useEffect(() => {
     if (actions && Object.keys(actions).length > 0) {
-      // Play the first animation (usually the flying/flapping cycle)
       const actionName = Object.keys(actions)[0];
-      actions[actionName].play();
+      const action = actions[actionName];
+      action.reset().play();
+      action.timeScale = 1.3;
     }
   }, [actions]);
 
   useEffect(() => {
     if (!group.current) return;
 
-    // Wait for the DOM elements to render before attaching scroll triggers
-    const timeout = setTimeout(() => {
-      // Create a master GSAP timeline for the butterfly linked to scroll
-      const tl = gsap.timeline();
+    // Reset initial perched position
+    targetPos.current = { x: 0, y: 0.95, z: 0 };
+    targetRot.current = { x: 0, y: 0, z: 0 };
+    targetScale.current = { val: 1 };
 
-      // 1. Hero -> About
-      // Butterfly flies to center-top area.
-      gsap.to(group.current.position, {
-        x: 0,
-        y: 2,
-        z: -1,
-        ease: 'power2.inOut',
+    const ctx = gsap.context(() => {
+      // 1. Hero -> About Section Flight Path
+      gsap.timeline({
         scrollTrigger: {
-          trigger: '#about',
-          start: 'top bottom',
-          end: 'top center',
-          scrub: 1,
-        }
-      });
-      gsap.to(group.current.rotation, {
-        y: Math.PI / 4,
-        x: -0.2,
-        ease: 'power2.inOut',
-        scrollTrigger: {
-          trigger: '#about',
-          start: 'top bottom',
-          end: 'top center',
-          scrub: 1,
-        }
-      });
-
-      // 2. About -> Services
-      // Fly to right side, then smoothly cross to left side
-      const servicesTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: '#services',
-          start: 'top bottom',
-          end: 'bottom center',
-          scrub: 1,
-        }
-      });
-      // Move right as it enters
-      servicesTl.to(group.current.position, { x: 3, y: 0, z: -2, ease: 'power1.inOut' })
-        .to(group.current.rotation, { y: -Math.PI / 4, ease: 'power1.inOut' }, "<")
-        // Cross to left while scrolling through
-        .to(group.current.position, { x: -3, y: -1, z: -3, ease: 'power1.inOut' })
-        .to(group.current.rotation, { y: Math.PI / 2, x: 0.5, ease: 'power1.inOut' }, "<");
-
-      // 3. Services -> Projects
-      // Small circular rotation + hover, slow elegant
-      const projectsTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: '#projects',
-          start: 'top bottom',
-          end: 'bottom center',
-          scrub: 1,
-        }
-      });
-      projectsTl.to(group.current.position, { x: 0, y: 1, z: -1, ease: 'power2.out' })
-        .to(group.current.rotation, { y: Math.PI * 2.5, x: 0.2, z: 0.1, ease: 'power2.out' }, "<")
-        .to(group.current.scale, { x: 1.2, y: 1.2, z: 1.2, ease: 'power1.inOut' }, "<");
-
-      // 4. Projects -> Contact
-      // Return Center, floating, elegant ending
-      const contactTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: '#contact',
+          trigger: '#about-section',
           start: 'top bottom',
           end: 'center center',
-          scrub: 1,
+          scrub: 1.2,
+          immediateRender: false,
+        }
+      })
+      .to(targetPos.current, { x: 1.4, y: 0.8, z: -0.8, ease: 'power1.inOut' })
+      .to(targetRot.current, { x: -0.15, y: Math.PI / 4, z: 0.12, ease: 'power1.inOut' }, '<');
+
+      // 2. Services Section: Left-to-Right Zigzag Flight with Dynamic Banking
+      const servicesTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#services-section',
+          start: 'top 85%',
+          end: 'bottom 15%',
+          scrub: 1.2,
+          immediateRender: false,
         }
       });
-      contactTl.to(group.current.position, { x: 0, y: 0, z: 0, ease: 'power2.inOut' })
-        .to(group.current.rotation, { y: Math.PI * 4, x: 0, z: 0, ease: 'power2.inOut' }, "<")
-        .to(group.current.scale, { x: 1, y: 1, z: 1, ease: 'power1.inOut' }, "<");
 
-    }, 500); // slight delay to ensure HTML is rendered
+      servicesTl
+        // Swoop to the Right across Card 1 (banking right)
+        .to(targetPos.current, { x: 2.2, y: 0.6, z: -1.0, ease: 'sine.inOut' })
+        .to(targetRot.current, { x: 0.15, y: -0.85, z: -0.35, ease: 'sine.inOut' }, '<')
 
-    return () => clearTimeout(timeout);
+        // Swoop to the Left across Card 2 (banking left)
+        .to(targetPos.current, { x: -2.3, y: 0.1, z: -1.2, ease: 'sine.inOut' })
+        .to(targetRot.current, { x: -0.15, y: 0.95, z: 0.4, ease: 'sine.inOut' }, '<')
+
+        // Swoop back to the Right across Card 3 (banking right)
+        .to(targetPos.current, { x: 2.2, y: -0.4, z: -1.1, ease: 'sine.inOut' })
+        .to(targetRot.current, { x: 0.15, y: -0.9, z: -0.35, ease: 'sine.inOut' }, '<')
+
+        // Swoop to the Left across Card 4 (banking left)
+        .to(targetPos.current, { x: -1.8, y: -0.8, z: -1.0, ease: 'sine.inOut' })
+        .to(targetRot.current, { x: -0.1, y: 0.85, z: 0.3, ease: 'sine.inOut' }, '<');
+
+      // 3. Projects Section: Flutter above the stacking project deck
+      const projectsTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#projects-section',
+          start: 'top 85%',
+          end: 'bottom 20%',
+          scrub: 1.2,
+          immediateRender: false,
+        }
+      });
+
+      projectsTl
+        .to(targetPos.current, { x: 1.6, y: 0.5, z: -0.8, ease: 'sine.inOut' })
+        .to(targetRot.current, { x: 0.05, y: Math.PI * 1.5, z: -0.2, ease: 'sine.inOut' }, '<')
+        .to(targetScale.current, { val: 1.15, ease: 'sine.inOut' }, '<')
+
+        .to(targetPos.current, { x: -1.4, y: 0.0, z: -1.1, ease: 'sine.inOut' })
+        .to(targetRot.current, { x: -0.05, y: Math.PI * 2.2, z: 0.25, ease: 'sine.inOut' }, '<')
+
+        .to(targetPos.current, { x: 1.3, y: -0.5, z: -0.9, ease: 'sine.inOut' })
+        .to(targetRot.current, { x: 0.08, y: Math.PI * 2.8, z: -0.2, ease: 'sine.inOut' }, '<');
+
+      // 4. Contact Section: Landing glide to center
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: '#contact-section',
+          start: 'top 85%',
+          end: 'center center',
+          scrub: 1.2,
+          immediateRender: false,
+        }
+      })
+      .to(targetPos.current, { x: 0, y: 0.1, z: 0, ease: 'power2.out' })
+      .to(targetRot.current, { x: 0, y: Math.PI * 4, z: 0, ease: 'power2.out' }, '<')
+      .to(targetScale.current, { val: 1.0, ease: 'power1.inOut' }, '<');
+    });
+
+    const refreshTimer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 300);
+
+    return () => {
+      clearTimeout(refreshTimer);
+      ctx.revert();
+    };
   }, []);
 
-  // Idle organic floating motion
-  useFrame((state) => {
-    if (group.current) {
-      const time = state.clock.getElapsedTime();
-      // Add slight organic breathing/hovering motion
-      group.current.position.y += Math.sin(time * 2) * 0.002;
-      group.current.rotation.z += Math.cos(time * 1.5) * 0.001;
-      group.current.rotation.x += Math.sin(time * 1.5) * 0.001;
-    }
+  // Per-frame physics damping: smoothly interpolates position, rotation, and scale
+  useFrame((state, delta) => {
+    if (!group.current) return;
+    const d = Math.min(delta, 0.1);
+    const smoothFactor = 5.0;
+
+    // Smooth position interpolation
+    group.current.position.x = THREE.MathUtils.damp(group.current.position.x, targetPos.current.x, smoothFactor, d);
+    group.current.position.y = THREE.MathUtils.damp(group.current.position.y, targetPos.current.y, smoothFactor, d);
+    group.current.position.z = THREE.MathUtils.damp(group.current.position.z, targetPos.current.z, smoothFactor, d);
+
+    // Smooth rotation interpolation
+    group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, targetRot.current.x, smoothFactor, d);
+    group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, targetRot.current.y, smoothFactor, d);
+    group.current.rotation.z = THREE.MathUtils.damp(group.current.rotation.z, targetRot.current.z, smoothFactor, d);
+
+    // Smooth scale interpolation
+    const s = THREE.MathUtils.damp(group.current.scale.x, targetScale.current.val, smoothFactor, d);
+    group.current.scale.set(s, s, s);
+
+    // Micro-motion organic floating sway
+    const time = state.clock.getElapsedTime();
+    group.current.position.y += Math.sin(time * 2.5) * 0.0015;
+    group.current.rotation.z += Math.cos(time * 1.8) * 0.0012;
   });
 
   return (
-    <Float
-      speed={2} // Animation speed
-      rotationIntensity={0.5} // XYZ rotation intensity
-      floatIntensity={0.5} // Up/down float intensity
-      floatingRange={[-0.1, 0.1]}
-    >
-      <group ref={group} dispose={null} position={[0, 0, 0]} scale={[1, 1, 1]}>
-        <primitive object={scene} />
-      </group>
-    </Float>
+    <group ref={group} dispose={null} position={[0, 0.95, 0]} scale={[1, 1, 1]}>
+      <primitive object={scene} />
+    </group>
   );
 };
 
-// Preload the model for performance
 useGLTF.preload(butterflyUrl);
 
 export default ButterflyScene;
