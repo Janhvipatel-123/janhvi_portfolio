@@ -80,7 +80,7 @@ const HeroSection = ({ preloaderDone }) => {
     >
       {/* Pinned 3D Badge */}
       <div className="absolute inset-0 z-[40] pointer-events-none w-full h-full" style={{ perspective: '1500px' }}>
-        <div className="w-[280px] md:w-[320px] scale-[0.85] md:scale-100 pointer-events-none flex flex-col items-center absolute top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 origin-top">
+        <div className="w-[305px] md:w-[350px] scale-[0.85] md:scale-100 pointer-events-none flex flex-col items-center absolute top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 origin-top">
           <div
             ref={badgeRef}
             onPointerDown={handlePointerDown}
@@ -103,14 +103,14 @@ const HeroSection = ({ preloaderDone }) => {
               <div className="absolute top-[8px] left-1/2 -translate-x-1/2 w-[50px] h-[12px] rounded-full border-2 border-white/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)] z-10" />
 
               {/* ID Card Content */}
-              <div className="bg-[#fcfcfc] rounded-[5px] p-5 md:p-6 pt-8 md:pt-10 pb-5 md:pb-6 flex flex-col border border-gray-200 shadow-[0_2px_8px_rgba(0,0,0,0.05)] mt-3 h-[360px] md:h-[420px] relative z-0">
+              <div className="bg-[#fcfcfc] rounded-[5px] pl-2.5 md:pl-3.5 pr-4 md:pr-5 pt-8 md:pt-10 pb-5 md:pb-6 flex flex-col border border-gray-200 shadow-[0_2px_8px_rgba(0,0,0,0.05)] mt-3 h-[360px] md:h-[420px] relative z-0">
                 <div className="leading-[0.85] tracking-tighter text-[#111] font-black text-4xl mb-6">
                   NEW<br />PORTFOLIO
                 </div>
 
                 {/* Portrait with B&W to Color Hover Transition */}
-                <div className="w-full flex justify-center mb-6 md:mb-8">
-                  <div className="w-[140px] md:w-[160px] h-[160px] md:h-[190px] bg-gray-200 overflow-hidden shadow-sm rounded-sm group/photo cursor-pointer">
+                <div className="w-full flex justify-center mb-4 md:mb-5">
+                  <div className="w-[150px] md:w-[175px] h-[170px] md:h-[202px] bg-gray-200 overflow-hidden shadow-sm rounded-sm group/photo cursor-pointer">
                     <img
                       src={heroImg}
                       alt="Portrait"
@@ -120,17 +120,26 @@ const HeroSection = ({ preloaderDone }) => {
                 </div>
 
                 {/* Info Fields */}
-                <div className="flex flex-col gap-5 mt-auto">
+                <div className="flex flex-col gap-3.5 md:gap-4.5 mt-auto mb-2 md:mb-3">
                   {[
                     { label: 'NAME', value: 'Janhvi Patel' },
                     { label: 'ROLE', value: 'Full Stack & AI Engineer' },
                   ].map(({ label, value }) => (
-                    <div key={label} className="flex items-end font-bold text-[11px] relative">
-                      <span className="mr-2 tracking-wide uppercase text-black">{label}</span>
-                      <div className="flex-1 border-b-2 border-dotted border-black mb-[2px]" />
-                      <span className="absolute left-[50px] -bottom-2 font-cursive text-[28px] leading-none text-black whitespace-nowrap z-10">
-                        {value}
+                    <div key={label} className="relative flex items-baseline gap-2">
+                      <span className="font-black text-[12px] md:text-[13px] tracking-wide uppercase text-black shrink-0 select-none">
+                        {label}
                       </span>
+                      <div className="relative flex-1 flex items-baseline min-w-0">
+                        {/* Continuous dotted baseline */}
+                        <div className="absolute inset-x-0 bottom-[5.5px] md:bottom-[6px] border-b-[1.5px] border-dotted border-black pointer-events-none" />
+                        {/* Handwritten script text sitting right on the baseline */}
+                        <span
+                          className="relative z-10 font-cursive text-[22.5px] md:text-[24.5px] leading-none text-black whitespace-nowrap"
+                          style={{ WebkitTextStroke: '0.35px black' }}
+                        >
+                          {value}
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>

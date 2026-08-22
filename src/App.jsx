@@ -42,15 +42,16 @@ function App() {
           style={{ pointerEvents: 'none' }}
         >
           <PerspectiveCamera makeDefault position={[0, 0, 5]} fov={50} />
-          <ambientLight intensity={1.5} />
-          <directionalLight position={[10, 10, 5]} intensity={2} color="#00FF88" />
-          <directionalLight position={[-10, -10, -5]} intensity={1} color="#ffffff" />
+          <ambientLight intensity={1.8} />
+          <directionalLight position={[10, 12, 6]} intensity={2.5} color="#ffffff" />
+          <directionalLight position={[-10, -5, -5]} intensity={1.2} color="#93c5fd" />
+          <pointLight position={[2, 2, 4]} intensity={2} color="#38bdf8" />
 
           <Suspense fallback={null}>
             <Environment preset="city" />
             <ButterflyScene />
             {/* Soft shadow underneath the butterfly for depth */}
-            <ContactShadows position={[0, -2, 0]} opacity={0.4} scale={10} blur={2} far={4} color="#00FF88" />
+            <ContactShadows position={[0, -2, 0]} opacity={0.3} scale={10} blur={2.5} far={4} color="#0284c7" />
           </Suspense>
         </Canvas>
       </div>

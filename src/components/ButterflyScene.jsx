@@ -14,9 +14,9 @@ const ButterflyScene = () => {
   const { scene, animations } = useGLTF(butterflyUrl);
   const { actions } = useAnimations(animations, group);
 
-  // Target coordinates for smooth frame damping
-  const targetPos = useRef({ x: 0, y: 0.95, z: 0 });
-  const targetRot = useRef({ x: 0, y: 0, z: 0 });
+  // Target coordinates for smooth frame damping (perched at the top clip of the badge)
+  const targetPos = useRef({ x: 0, y: 0.88, z: 0.2 });
+  const targetRot = useRef({ x: 0.1, y: 0, z: 0 });
   const targetScale = useRef({ val: 1 });
 
   // Play embedded wing flap animation
@@ -33,8 +33,8 @@ const ButterflyScene = () => {
     if (!group.current) return;
 
     // Reset initial perched position
-    targetPos.current = { x: 0, y: 0.95, z: 0 };
-    targetRot.current = { x: 0, y: 0, z: 0 };
+    targetPos.current = { x: 0, y: 0.88, z: 0.2 };
+    targetRot.current = { x: 0.1, y: 0, z: 0 };
     targetScale.current = { val: 1 };
 
     const ctx = gsap.context(() => {
@@ -153,7 +153,7 @@ const ButterflyScene = () => {
   });
 
   return (
-    <group ref={group} dispose={null} position={[0, 0.95, 0]} scale={[1, 1, 1]}>
+    <group ref={group} dispose={null} position={[0, 0.88, 0.2]} scale={[1, 1, 1]}>
       <primitive object={scene} />
     </group>
   );
